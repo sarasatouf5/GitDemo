@@ -1,6 +1,6 @@
 package ie.tus.gitdemo;
 
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
@@ -56,6 +56,41 @@ void testMultiplyZero() {
     int result = calculator.multiply(8, 0);
 
     assertEquals(0, result);
+}
+@Test
+void testDivideReturnsCorrectResult() {
+    Calculator calculator = new Calculator();
+
+    int result = calculator.divide(12, 3);
+
+    assertEquals(4, result);
+}
+@Test
+void testDivideByZeroIsRejected() {
+    Calculator calculator = new Calculator();
+
+    assertThrows(IllegalArgumentException.class,
+        () -> calculator.divide(12, 0));
+    }
+@Test
+void testDivideNegativeNumber() {
+    Calculator calculator = new Calculator();
+
+    assertEquals(-4, calculator.divide(-12, 3));
+}
+
+@Test
+void testDivideIntegerResult() {
+    Calculator calculator = new Calculator();
+
+    assertEquals(3, calculator.divide(7, 2));
+}
+
+@Test
+void testDivideZeroByPositiveNumber() {
+    Calculator calculator = new Calculator();
+
+    assertEquals(0, calculator.divide(0, 5));
 }
 }
 
